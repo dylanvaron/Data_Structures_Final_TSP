@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.Graphics;
 
 /**
@@ -29,10 +30,20 @@ public class Tour implements TourInterface {
 
     @Override
     public void add(Point p) {
-        ListNode added = new ListNode(p);
-        last.setLink(p);
-        last = p;
-        count++;
+        if(count == 0)
+        {
+            ListNode mrrp = new ListNode(p, null);
+            first = mrrp;
+            last = mrrp;
+            count++;
+        }
+        else 
+        {
+            ListNode added = new ListNode(p, null);
+            last.setLink(added);
+            last = added;
+            count++;
+        }
         // TODO 3: Append a NEW node containing p at the end of the list.
         // Handle an empty list; keep last and count correct.
     }
@@ -55,32 +66,64 @@ public class Tour implements TourInterface {
 
     @Override
     public double distance() {
-        if(count == 0)
+        if(count <= 1)
         {
             return 0;
         }
-        double x1 = 0.0;
-        double y1 = 0.0;
-        double x2 = 0.0;
-        double y2 = 0.0;
+        ListNode current1 = first;
+        ListNode current2 = first.getLink();
+
         double totaldistance = 0.0;
-        double distance = 0.0
-        ListNode current = first;
-        while(current != null)
+        
+        while(current2 != null)
         {
-            
-            distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            double x1 = current1.getData().getX();
+            double y1 = current1.getData().getY();
+            double x2 = current2.getData().getX();
+            double y2 = current2.getData().getY();
+            double distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
             totaldistance = totaldistance + distance;
-            current = current.getLink();
+            current1 = current1.getLink();
+            current2 = current2.getLink();
         }
+        totaldistance += calcDistance(first, last); //chat helped
         // TODO 5: Add distances between successive nodes, PLUS the edge
         // from the final point back to the first point.
         // Return 0 for a tour with zero or one point.
-        return -1;
+        return totaldistance;
     }
 
     @Override
     public void draw(Graphics g) {
+
+        ListNode current = first;
+
+        while(current != null)
+        {
+            g.drawOval((int)current.getData().getX()-1, (int)current.getData().getY()-1, 2, 2);
+            current = current.getLink();
+        }
+        if(count <= 1)
+        {
+            System.out.println("No lines can be drawn");
+        }
+        else
+        {
+            ListNode current1 = first;
+            ListNode current2 = first.getLink();        
+            while(current2 != null)
+            {
+                int x1 = (int)current1.getData().getX();
+                int y1 = (int)current1.getData().getY();
+                int x2 = (int)current2.getData().getX();
+                int y2 = (int)current2.getData().getY();
+                current1 = current1.getLink();
+                current2 = current2.getLink();
+                g.setColor(Color.BLACK);
+                g.drawLine(x1, y1, x2, y2);
+            }
+        }
+        
         // TODO 6: Draw a small filled circle at every Point and draw the
         // line segments connecting consecutive Points. Draw the closing
         // edge from the LAST Point back to the FIRST Point too.
@@ -90,6 +133,29 @@ public class Tour implements TourInterface {
 
     @Override
     public void insertNearest(Point p) {
+        ListNode newNode = new ListNode(p, null);
+        if(count == 0)
+        {
+            first = newNode;
+            last = newNode;
+            count++;
+        }
+        else
+        {
+            ListNode best = first;
+            ListNode current = first;
+            while(current != null)
+            {
+                if(calcDistance(newNode, current) < calcDistance(best, newNode))
+                {
+                    best = current;
+                }
+                current = current.getLink();
+            }
+            newNode.setLink(best.getLink());
+            best.setLink(newNode);
+            count++;
+        }
         // TODO 7 (main algorithm): Find the existing Point closest to p,
         // then insert a NEW node immediately AFTER that node.
         // An empty tour simply receives its first Point.
@@ -116,5 +182,30 @@ public class Tour implements TourInterface {
             this.data = data;
             this.next = next;
         }
+        public ListNode getLink()
+        {
+            return next;
+        }
+        public void setLink(ListNode meow)
+        {
+            next = meow;
+        }
+        public Point getData()
+        {
+            return data;
+        }
+        public void setData(Point meow)
+        {
+            data = meow;
+        }
+    }
+    public double calcDistance(ListNode meeow, ListNode mrrrp) //calc is short for calculator for those who are new to the stream
+    {
+                double x1 = meeow.getData().getX();
+                double y1 = meeow.getData().getY();
+                double x2 = mrrrp.getData().getX();
+                double y2 = mrrrp.getData().getY();
+                double distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                return distance;
     }
 }
