@@ -16,28 +16,63 @@ public class Tour implements TourInterface {
 
     public Tour() {
         // TODO 1: Initialize the empty tour's fields.
+        first = null;
+        last = null;
+        count = 0;
     }
 
     @Override
     public int size() {
         // TODO 2: Return the number of points in the tour.
-        return -1;
+        return count;
     }
 
     @Override
     public void add(Point p) {
+        ListNode added = new ListNode(p);
+        last.setLink(p);
+        last = p;
+        count++;
         // TODO 3: Append a NEW node containing p at the end of the list.
         // Handle an empty list; keep last and count correct.
     }
 
     @Override
     public void print() {
+        if(count == 0)
+        {
+            System.out.println("No nodes");
+        }
+        ListNode current = first;
+        while(current != null)
+        {
+            System.out.println(current.toString());
+            current = current.getLink();
+        }
         // TODO 4: Traverse from first to last and print each Point in order.
         // Printing an empty tour should print nothing.
     }
 
     @Override
     public double distance() {
+        if(count == 0)
+        {
+            return 0;
+        }
+        double x1 = 0.0;
+        double y1 = 0.0;
+        double x2 = 0.0;
+        double y2 = 0.0;
+        double totaldistance = 0.0;
+        double distance = 0.0
+        ListNode current = first;
+        while(current != null)
+        {
+            
+            distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            totaldistance = totaldistance + distance;
+            current = current.getLink();
+        }
         // TODO 5: Add distances between successive nodes, PLUS the edge
         // from the final point back to the first point.
         // Return 0 for a tour with zero or one point.
