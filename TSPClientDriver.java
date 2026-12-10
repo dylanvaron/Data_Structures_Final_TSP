@@ -12,6 +12,30 @@ public class TSPClientDriver {
         }
         try {
             TSPDataLoader.DataSet data = TSPDataLoader.read(filename);
+
+
+
+
+
+
+
+            System.out.println("File: " + filename);
+            System.out.println("Width: " + data.width);
+            System.out.println("Height: " + data.height);
+            System.out.println("Number of points: " + data.points.size());
+
+            for (Point p : data.points) {
+                System.out.println(p.getX() + ", " + p.getY());
+}
+
+
+
+
+
+
+
+
+
             Tour baseline = new Tour();
             Tour selected = new Tour();
             List<Point> points = data.points;

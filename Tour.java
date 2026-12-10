@@ -50,10 +50,6 @@ public class Tour implements TourInterface {
 
     @Override
     public void print() {
-        if(count == 0)
-        {
-            System.out.println("No nodes");
-        }
         ListNode current = first;
         while(current != null)
         {
@@ -92,21 +88,16 @@ public class Tour implements TourInterface {
     @Override
     public void draw(Graphics g) {
 
-        ListNode current = first;
-
-        while(current != null)
-        {
-            g.fillOval((int)current.getData().getX()-1, (int)current.getData().getY()-1, 2, 2);
-            current = current.getLink();
-        }
+        
         if(count == 0)
         {
-            System.out.println("There are no nodes");
+            
         }
         else
         {
             ListNode current1 = first;
             ListNode current2 = first.getLink();        
+            g.setColor(Color.BLACK);
             while(current2 != null)
             {
                 int x1 = (int)current1.getData().getX();
@@ -115,17 +106,24 @@ public class Tour implements TourInterface {
                 int y2 = (int)current2.getData().getY();
                 current1 = current1.getLink();
                 current2 = current2.getLink();
-                g.setColor(Color.BLACK);
                 g.drawLine(x1, y1, x2, y2);
             }
             int x1 = (int)first.getData().getX();
             int y1 = (int)first.getData().getY();
             int x2 = (int)last.getData().getX();
             int y2 = (int)last.getData().getY();
-            g.setColor(Color.BLACK);
             g.drawLine(x1, y1, x2, y2);
         }
-        
+
+        ListNode current = first;
+
+        g.setColor(Color.RED);
+        while(current != null)
+        {
+            
+            g.fillOval((int)current.getData().getX()-2, (int)current.getData().getY()-2, 4, 4);
+            current = current.getLink();
+        }
         // TODO 6: Draw a small filled circle at every Point and draw the
         // line segments connecting consecutive Points. Draw the closing
         // edge from the LAST Point back to the FIRST Point too.
