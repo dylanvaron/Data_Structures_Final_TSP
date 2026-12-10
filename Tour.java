@@ -77,11 +77,7 @@ public class Tour implements TourInterface {
         
         while(current2 != null)
         {
-            double x1 = current1.getData().getX();
-            double y1 = current1.getData().getY();
-            double x2 = current2.getData().getX();
-            double y2 = current2.getData().getY();
-            double distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            double distance = calcDistance(current1, current2);
             totaldistance = totaldistance + distance;
             current1 = current1.getLink();
             current2 = current2.getLink();
