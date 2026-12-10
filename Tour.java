@@ -57,7 +57,7 @@ public class Tour implements TourInterface {
         ListNode current = first;
         while(current != null)
         {
-            System.out.println(current.toString());
+            System.out.println(current.getData());
             current = current.getLink();
         }
         // TODO 4: Traverse from first to last and print each Point in order.
@@ -82,7 +82,7 @@ public class Tour implements TourInterface {
             current1 = current1.getLink();
             current2 = current2.getLink();
         }
-        totaldistance += calcDistance(first, last); //chat helped
+        totaldistance += calcDistance(first, last);
         // TODO 5: Add distances between successive nodes, PLUS the edge
         // from the final point back to the first point.
         // Return 0 for a tour with zero or one point.
@@ -96,12 +96,12 @@ public class Tour implements TourInterface {
 
         while(current != null)
         {
-            g.drawOval((int)current.getData().getX()-1, (int)current.getData().getY()-1, 2, 2);
+            g.fillOval((int)current.getData().getX()-1, (int)current.getData().getY()-1, 2, 2);
             current = current.getLink();
         }
-        if(count <= 1)
+        if(count == 0)
         {
-            System.out.println("No lines can be drawn");
+            System.out.println("There are no nodes");
         }
         else
         {
@@ -118,6 +118,12 @@ public class Tour implements TourInterface {
                 g.setColor(Color.BLACK);
                 g.drawLine(x1, y1, x2, y2);
             }
+            int x1 = (int)first.getData().getX();
+            int y1 = (int)first.getData().getY();
+            int x2 = (int)last.getData().getX();
+            int y2 = (int)last.getData().getY();
+            g.setColor(Color.BLACK);
+            g.drawLine(x1, y1, x2, y2);
         }
         
         // TODO 6: Draw a small filled circle at every Point and draw the
@@ -142,7 +148,7 @@ public class Tour implements TourInterface {
             ListNode current = first;
             while(current != null)
             {
-                if(calcDistance(newNode, current) < calcDistance(best, newNode))
+                if(calcDistance(newNode, current) < calcDistance(newNode, best))
                 {
                     best = current;
                 }
@@ -150,6 +156,11 @@ public class Tour implements TourInterface {
             }
             newNode.setLink(best.getLink());
             best.setLink(newNode);
+
+            if(best == last) {
+                last = newNode;
+            }
+
             count++;
         }
         // TODO 7 (main algorithm): Find the existing Point closest to p,
