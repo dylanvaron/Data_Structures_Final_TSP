@@ -174,8 +174,47 @@ public class Tour implements TourInterface {
         // OPTIONAL EXTENSION (not required for 15-point core): Insert p
         // into the edge that adds the smallest extra tour distance.
         // Examine every edge, including the implicit last-to-first edge.
-        throw new UnsupportedOperationException(
-                "insertSmallest is an optional extension");
+        ListNode newNode = new ListNode(p, null);
+        if(count == 0)
+        {
+            first = newNode;
+            last = newNode;
+            count++;
+        }
+        else
+        {
+            ListNode best = first;
+            ListNode current = first;
+            while(current.getLink() != null)
+            {
+                if(calcDistance(newNode, current) + calcDistance(newNode, current.getLink()) < calcDistance(newNode, best) + calcDistance(newNode, best.getLink()))
+                {
+                    best = current;
+                }
+                current = current.getLink();
+            }
+            ListNode meow;
+            if(best == last)
+            {
+                meow = first;
+            }
+            else
+            {
+                meow = best.getLink();
+            }
+            if(calcDistance(newNode, first) + calcDistance(newNode, last) < calcDistance(newNode, best) + calcDistance(newNode, meow))
+            {
+                best = current;
+            }
+            newNode.setLink(best.getLink());
+            best.setLink(newNode);
+
+            if(best == last) {
+                last = newNode;
+            }
+
+            count++;
+        }
     }
 
     /** PROVIDED: each linked-list node stores one Point and its successor. */
