@@ -1,7 +1,15 @@
 # Traveling Salesperson — Advanced CS Semester Project
 
-Names: [your name(s)]
+Names: Daniel Rudnik, Dylan Varon
+For this project, our goal was that given a set of coordinates, we needed to create an algorithm to traverse through them in the least amount of distance. We did this via our custom node and linked list for our project to make sure that the distance was accurate without our linked list looping. We did a distance calculation from the end to the start in a straight line so that our linked list would not loop. InsertNearest works by calculating the distance from the added node to every node around it and comparing them to find the least distance from a current node and then adding it to the closest point. The time complexity of 
 
+
+Contributions:
+Dylan:
+Wrote insertSmallest, insertNearest, distanceHelper, documentation, and print
+Danny:
+Starter methods like draw, making the node, size, add, print, distance, and part of insertNearest
+Although we both worked together in call and in person very closely on the project.
 ## Run instructions
 
 Open a terminal in the project folder:
