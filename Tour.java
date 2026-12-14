@@ -32,9 +32,9 @@ public class Tour implements TourInterface {
     public void add(Point p) {
         if(count == 0)
         {
-            ListNode mrrp = new ListNode(p, null);
-            first = mrrp;
-            last = mrrp;
+            ListNode temp = new ListNode(p, null);
+            first = temp;
+            last = temp;
             count++;
         }
         else 
@@ -89,11 +89,7 @@ public class Tour implements TourInterface {
     public void draw(Graphics g) {
 
         
-        if(count == 0)
-        {
-            
-        }
-        else
+        if(count != 0)
         {
             ListNode current1 = first;
             ListNode current2 = first.getLink();        
@@ -193,16 +189,16 @@ public class Tour implements TourInterface {
                 }
                 current = current.getLink();
             }
-            ListNode meow;
+            ListNode temp;
             if(best == last)
             {
-                meow = first;
+                temp = first;
             }
             else
             {
-                meow = best.getLink();
+                temp = best.getLink();
             }
-            if(calcDistance(newNode, first) + calcDistance(newNode, last) < calcDistance(newNode, best) + calcDistance(newNode, meow))
+            if(calcDistance(newNode, first) + calcDistance(newNode, last) < calcDistance(newNode, best) + calcDistance(newNode, temp))
             {
                 best = current;
             }
@@ -230,25 +226,25 @@ public class Tour implements TourInterface {
         {
             return next;
         }
-        public void setLink(ListNode meow)
+        public void setLink(ListNode next)
         {
-            next = meow;
+            this.next = next;
         }
         public Point getData()
         {
             return data;
         }
-        public void setData(Point meow)
+        public void setData(Point data)
         {
-            data = meow;
+            this.data = data;
         }
     }
-    public double calcDistance(ListNode meeow, ListNode mrrrp) //calc is short for calculator for those who are new to the stream
+    public double calcDistance(ListNode link1, ListNode link2) //calc is short for calculator for those who are new to the stream
     {
-                double x1 = meeow.getData().getX();
-                double y1 = meeow.getData().getY();
-                double x2 = mrrrp.getData().getX();
-                double y2 = mrrrp.getData().getY();
+                double x1 = link1.getData().getX();
+                double y1 = link1.getData().getY();
+                double x2 = link2.getData().getX();
+                double y2 = link2.getData().getY();
                 double distance = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
                 return distance;
     }

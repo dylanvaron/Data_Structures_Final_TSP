@@ -1,15 +1,7 @@
 # Traveling Salesperson — Advanced CS Semester Project
 
-Names: Daniel Rudnik, Dylan Varon
-For this project, our goal was that given a set of coordinates, we needed to create an algorithm to traverse through them in the least amount of distance. We did this via our custom node and linked list for our project to make sure that the distance was accurate without our linked list looping. We did a distance calculation from the end to the start in a straight line so that our linked list would not loop. InsertNearest works by calculating the distance from the added node to every node around it and comparing them to find the least distance from a current node and then adding it to the closest point. The time complexity of 
-
-
-Contributions:
-Dylan:
-Wrote insertSmallest, insertNearest, distanceHelper, documentation, and print
-Danny:
-Starter methods like draw, making the node, size, add, print, distance, and part of insertNearest
-Although we both worked together in call and in person very closely on the project.
+### Student Names: Daniel Rudnik & Dylan Varon
+#
 ## Run instructions
 
 Open a terminal in the project folder:
@@ -29,8 +21,14 @@ numeric output also works when there is no display.
 
 - Explain how your custom **singly linked list** represents a tour, including
   why the final `next` is null despite the return-to-start edge.
+
+      Our singly linked list is made up of individual objects called ListNodes. ListNodes store two things, a Point object containing its X and Y coordinates, and a reference to the next ListNode in the list. The first ListNode represents the tour's starting location, that ListNode points to the next ListNode which represents the next location on the tour, which then points to another location until you reach the end. However, the final LinkNode references null instead of the starting location. This is done because having last reference first as the next location would result in a traversal looping forever since the code doesn't know when to end. By having the last node reference null, the code knows exactly when to stop. We deal with return-to-start by having our distance and insertion methods account for those after traversing the linked list.
 - Explain **insertNearest** in your own words, including the tie rule.
+
+      When inserting a new node with insertNearest, you traverse through the existing tour to find the node closest to the new node. We made a helper method named calcDistance() that took in two nodes and returned a double representing their distance. After finding the node in the tour closest to the new node, it inserts the new node directly after the closest node. If there are two points in the tour that are equally close to the new node, whichever one comes earlier in the tour is where the new node is inserted.
 - State the time complexity of one insertion and constructing an N-point tour.
+
+      A single insertion has a Big O of O(n). This is because you traverse through your entire list to find the closest node. Constructing an N-point tour has a Big O of O(n²), since you have to do the O(n) insertion n amount of times.
 
 ## Tests and results
 
@@ -38,22 +36,26 @@ Fill in at least three tests, including an edge case.
 
 | File / case | Expected behavior | Your observed result |
 | --- | --- | --- |
-| `tsp5.txt` | Nearest route length ~577.79 | |
-| `empty.txt` | 0 points, 0 distance | |
-| `one.txt` | 1 point, 0 distance | |
-| Your additional case | | |
+| `tsp5.txt` | Nearest route length ~577.79 | 577.9 |
+| `empty.txt` | 0 points, 0 distance | 0.0 |
+| `one.txt` | 1 point, 0 distance | 0.0 |
+| `tie.txt` | 3 points, 4 distance | 4.0 |
+| `data/duplicate_points.txt` | 5 points, ~212.11 distance | 5 points, 212.11 distance |
+| Tail-Pointer regression | 4 points, order: (`(20,20)`,`(40,20)`,`(41,20)`,`(80,20)`) | 4 points, order: (`(20,20)`,`(40,20)`,`(41,20)`,`(80,20)`) |
 
 ## Extension (5 points)
 
-Extension selected: [describe]
+Extension selected: [`insertSmallest()`]
 
-Explain what new algorithm or feature you implemented and how you tested it.
-Mention any extra Java files you created or modified.
+For our extension we chose to implement the insert smallest algorithm. This involved making an `insertSmallest()` method in `Tour.java`. `insertSmallest()` is very similar to `insertNearest()` in that they both take in a Point object, and then use an algorithm to determine where to insert it in the tour. The difference is that where `insertNearest()` finds the node in the tour closest to the new node, `insertSmallest()` finds the location in the tour that would add the least distance. It does this by looping through every edge in the tour, finding what the distance would be if the new node were inserted there, and finding the edge where insertion would add the least distance to the tour.
 
 ## Partner contributions
 
-If working with a partner, describe what each student contributed. Both
-students must understand the whole project.
+**Dylan**: `insertSmallest()`, documentation, prettifying `draw()`.
+
+**Daniel**: `size()`, `add()`, `print()`, `draw()`.
+
+**Both**: Constructor, `distance`, `calcDistance()` (distance helper method), `insertNearest()`.
 
 ## Sources and integrity
 
@@ -74,3 +76,5 @@ completed projects are not permitted.
   A stale `last` pointer may silently disconnect a node.
 
 Document the observed results of both checks in your testing notes.
+
+    Both edge cases are in the Tests and Results section.
